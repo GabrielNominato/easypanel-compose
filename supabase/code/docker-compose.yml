@@ -13,6 +13,9 @@ name: supabase
 services:
 
   studio:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 1g
+    memswap_limit: 2g
     image: supabase/studio:2026.04.27-sha-5f60601
     restart: unless-stopped
     healthcheck:
@@ -75,6 +78,9 @@ services:
       - ./volumes/functions:/app/edge-functions:Z
 
   kong:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 1536m
+    memswap_limit: 3g
     image: kong/kong:3.9.1
     restart: unless-stopped
     networks:
@@ -118,6 +124,9 @@ services:
     entrypoint: /home/kong/kong-entrypoint.sh
 
   auth:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 256m
+    memswap_limit: 512m
     image: supabase/gotrue:v2.186.0
     restart: unless-stopped
     healthcheck:
@@ -252,6 +261,9 @@ services:
       # GOTRUE_HOOK_SEND_EMAIL_SECRETS: "v1,whsec_VGhpcyBpcyBhbiBleGFtcGxlIG9mIGEgc2hvcnRlciBCYXNlNjQgc3RyaW5n"
 
   rest:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 256m
+    memswap_limit: 512m
     image: postgrest/postgrest:v14.8
     restart: unless-stopped
     depends_on:
@@ -274,6 +286,9 @@ services:
     command: [ "postgrest" ]
 
   realtime:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 512m
+    memswap_limit: 1g
     # This container name looks inconsistent but is correct because realtime constructs tenant id by parsing the subdomain
     image: supabase/realtime:v2.76.5
     networks:
@@ -325,6 +340,9 @@ services:
 
   # To use S3 backed storage: docker compose -f docker-compose.yml -f docker-compose.s3.yml up
   storage:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 512m
+    memswap_limit: 1g
     image: supabase/storage-api:v1.48.26
     restart: unless-stopped
     depends_on:
@@ -387,6 +405,9 @@ services:
       - ./volumes/storage:/var/lib/storage:z
 
   imgproxy:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 256m
+    memswap_limit: 512m
     image: darthsim/imgproxy:v3.30.1
     restart: unless-stopped
     volumes:
@@ -404,6 +425,9 @@ services:
       IMGPROXY_MAX_SRC_RESOLUTION: 16.8
 
   meta:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 512m
+    memswap_limit: 1g
     image: supabase/postgres-meta:v0.96.3
     restart: unless-stopped
     depends_on:
@@ -420,6 +444,9 @@ services:
       CRYPTO_KEY: ${PG_META_CRYPTO_KEY}
 
   functions:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 256m
+    memswap_limit: 512m
     image: supabase/edge-runtime:v1.71.2
     restart: unless-stopped
     volumes:
@@ -445,6 +472,9 @@ services:
     command: [ "start", "--main-service", "/home/deno/functions/main" ]
 
   analytics:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 2g
+    memswap_limit: 4g
     image: supabase/logflare:1.36.1
     restart: unless-stopped
     # ports:
@@ -487,6 +517,9 @@ services:
 
       # Comment out everything below this point if you are using an external Postgres database
   db:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 4g
+    memswap_limit: 8g
     image: supabase/postgres:15.8.1.085
     restart: unless-stopped
     volumes:
@@ -530,6 +563,9 @@ services:
       ]
 
   vector:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 256m
+    memswap_limit: 512m
     image: timberio/vector:0.53.0-alpine
     restart: unless-stopped
     volumes:
@@ -556,6 +592,9 @@ services:
 
   # Update the DATABASE_URL if you are using an external Postgres database
   supavisor:
+    # TETO-N41: teto de memoria (sobrevive ao Deploy do painel)
+    mem_limit: 512m
+    memswap_limit: 1g
     image: supabase/supavisor:2.7.4
     restart: unless-stopped
     volumes:
