@@ -105,6 +105,11 @@ services:
       KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
       KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
       KONG_PROXY_ACCESS_LOG: /dev/stdout combined
+      # R43-c (03/11/2026): IP real do visitante. O provisionamento mede a overlay
+      # `easypanel` e grava as 3 no .env; vazio = padrao do Kong (nao confia em ninguem).
+      KONG_TRUSTED_IPS: ${KONG_TRUSTED_IPS:-}
+      KONG_REAL_IP_HEADER: ${KONG_REAL_IP_HEADER:-X-Real-IP}
+      KONG_REAL_IP_RECURSIVE: ${KONG_REAL_IP_RECURSIVE:-off}
       #KONG_SSL_CERT: /home/kong/server.crt
       #KONG_SSL_CERT_KEY: /home/kong/server.key
       SUPABASE_ANON_KEY: ${ANON_KEY}
@@ -148,6 +153,11 @@ services:
       GOTRUE_SITE_URL: ${SITE_URL}
       GOTRUE_URI_ALLOW_LIST: ${ADDITIONAL_REDIRECT_URLS}
       GOTRUE_DISABLE_SIGNUP: ${DISABLE_SIGNUP}
+      # R43-c (03/11/2026): senha minima 12 + HIBP (como o master) e limite de login por
+      # IP real (R43/R45). Header vazio = sem limite: so ligar JUNTO com o KONG_TRUSTED_IPS.
+      GOTRUE_PASSWORD_MIN_LENGTH: ${GOTRUE_PASSWORD_MIN_LENGTH:-12}
+      GOTRUE_PASSWORD_HIBP_ENABLED: ${GOTRUE_PASSWORD_HIBP_ENABLED:-true}
+      GOTRUE_RATE_LIMIT_HEADER: ${GOTRUE_RATE_LIMIT_HEADER:-}
 
       GOTRUE_JWT_ADMIN_ROLES: service_role
       GOTRUE_JWT_AUD: authenticated
